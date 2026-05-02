@@ -5,8 +5,8 @@ import org.springframework.stereotype.Service;
 
 import com.inventario.inventario.model.Bodega;
 import com.inventario.inventario.model.Stock;
-import com.inventario.repository.BodegaRepository;
-import com.inventario.repository.StockRepository;
+import com.inventario.inventario.repository.BodegaRepository;
+import com.inventario.inventario.repository.StockRepository;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;

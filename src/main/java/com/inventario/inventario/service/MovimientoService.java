@@ -6,8 +6,8 @@ import org.springframework.stereotype.Service;
 
 import com.inventario.inventario.model.MovimientoInventario;
 import com.inventario.inventario.model.TipoMovimiento;
-import com.inventario.repository.BodegaRepository;
-import com.inventario.repository.MovimientoInventarioRepository;
+import com.inventario.inventario.repository.BodegaRepository;
+import com.inventario.inventario.repository.MovimientoInventarioRepository;
 
 import lombok.RequiredArgsConstructor;
 

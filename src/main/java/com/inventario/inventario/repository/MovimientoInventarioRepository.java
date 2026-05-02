@@ -1,4 +1,4 @@
-package com.inventario.repository;
+package com.inventario.inventario.repository;
 
 import java.util.List;
 

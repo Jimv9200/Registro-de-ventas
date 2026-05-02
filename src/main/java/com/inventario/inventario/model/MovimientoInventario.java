@@ -10,9 +10,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -32,14 +31,14 @@ public class MovimientoInventario {
     private Long productId; // ID del producto (referencia al catálogo)
     @Column(nullable = false)
     private int quantity; // Cantidad del movimiento (positiva para entradas, negativa para salidas)
-    @Column(nullable = false)
+    @JoinColumn(name = "bodega_id", nullable = false)
     @ManyToOne
     private Bodega bodega; // ID de la bodega donde se realiza el movimiento
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private TipoMovimiento type; // Tipo de movimiento: "ENTRADA" o "SALIDA"
     @Column(nullable = false)
-    private Date timestamp; // Fecha y hora del movimiento
+    private Date fechaMovimiento; // Fecha y hora del movimiento
     @Column(nullable = true)
     private String reference; // Referencia adicional (por ejemplo, número de orden o factura)  
 

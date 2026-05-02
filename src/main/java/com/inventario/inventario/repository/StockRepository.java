@@ -1,4 +1,4 @@
-package com.inventario.repository;
+package com.inventario.inventario.repository;
 
 import java.lang.classfile.ClassFile.Option;
 import java.util.Optional;
