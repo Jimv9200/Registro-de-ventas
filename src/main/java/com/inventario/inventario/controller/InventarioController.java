@@ -1,6 +1,5 @@
 package com.inventario.inventario.controller;
 
-import org.apache.catalina.connector.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -9,13 +8,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.inventario.inventario.model.Stock;
 import com.inventario.inventario.service.InventarioService;
 
 import com.inventario.inventario.dto.EntradaInventarioRequestDTO;
 import com.inventario.inventario.dto.SalidaInventarioRequestDTO;
 import com.inventario.inventario.dto.TransferenciaRequestDTO;
-import jakarta.persistence.criteria.CriteriaBuilder.In;
 import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/api/v1/inventario")
@@ -43,7 +40,7 @@ public class InventarioController {
         boolean success = inventarioService.descontarStock(
             request.getIdProducto(), 
             request.getQuantity(), 
-            request.getBodegaId(),
+            request.getBodegaId()
         );
         if (success) {
             return ResponseEntity.ok("Salida de inventario registrada exitosamente");

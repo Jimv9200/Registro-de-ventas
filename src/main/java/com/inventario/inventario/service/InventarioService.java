@@ -1,6 +1,5 @@
 package com.inventario.inventario.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.inventario.inventario.model.Bodega;
