@@ -2,6 +2,7 @@ package com.inventario.inventario.model;
 
 import java.sql.Date;
 
+import org.hibernate.annotations.CreationTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -38,6 +39,7 @@ public class MovimientoInventario {
     @Enumerated(EnumType.STRING)
     private TipoMovimiento type; // Tipo de movimiento: "ENTRADA" o "SALIDA"
     @Column(nullable = false)
+    @CreationTimestamp
     private Date fechaMovimiento; // Fecha y hora del movimiento
     @Column(nullable = true)
     private String reference; // Referencia adicional (por ejemplo, número de orden o factura)  

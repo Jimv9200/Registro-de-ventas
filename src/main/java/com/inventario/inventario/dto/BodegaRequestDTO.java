@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 public class BodegaRequestDTO {
     private String name;
     private String location;
-    private String direccion;
-    private String telefono;
-    private boolean activo;
+    private String address;
+    private String tel;
+
 }

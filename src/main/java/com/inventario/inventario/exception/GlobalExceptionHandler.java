@@ -34,8 +34,13 @@ public class GlobalExceptionHandler {
     }
 
     // RED 2: La red de seguridad final (Atrapa CUALQUIER otro error no previsto)
+    // RED 2: La red de seguridad final (Atrapa CUALQUIER otro error no previsto)
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponseDTO> handleGenericException(Exception ex) {
+        
+        // ¡LA LÍNEA CLAVE PARA EL DESARROLLADOR! 
+        // Esto imprime el error real en tu consola de VS Code/IntelliJ
+        ex.printStackTrace(); 
         
         ErrorResponseDTO error = new ErrorResponseDTO(
                 "Ocurrió un error interno en el servidor. Comunícate con soporte.",
@@ -43,7 +48,6 @@ public class GlobalExceptionHandler {
                 obtenerFechaActual()
         );
         
-        // Devolvemos un código 500 (Nosotros nos equivocamos / algo falló en Java)
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }
 }

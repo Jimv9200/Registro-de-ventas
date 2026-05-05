@@ -2,6 +2,8 @@ package com.inventario.inventario.dto;
 
 
 
+import com.inventario.inventario.model.TipoMovimiento;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -20,9 +22,10 @@ public class MovimientoResponseDTO {
     
     // Identificador de la bodega
     private Long bodegaId;
+
+    private TipoMovimiento type; // Tipo de movimiento: "ENTRADA" o "SALIDA"
+
+    private String reference;
     
-    // EL TOQUE MAGICO: 
-    // Como Laravel no tiene la base de datos de Bodegas (la tienes tú en Java), 
-    // le mandamos de una vez el texto listo para pintar en pantalla.
-    private String nombreBodega; // Ej: "Bodega Sede Centro"
+
 }

@@ -10,4 +10,9 @@ import lombok.NoArgsConstructor;
 public class BodegaResponseDTO {
     private Long id;
     private String name;
+    private String location;
+    private String address;
+    private String tel;
+    private boolean isActivo;
+
 }
