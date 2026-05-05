@@ -1,8 +1,7 @@
 package com.inventario.inventario.service;
 
-import java.time.LocalDateTime;
+
 import java.sql.Date;
-import java.sql.Timestamp;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -15,7 +14,7 @@ import com.inventario.inventario.model.TipoMovimiento;
 import com.inventario.inventario.repository.BodegaRepository;
 import com.inventario.inventario.repository.MovimientoInventarioRepository;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
+
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 
