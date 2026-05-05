@@ -13,6 +13,9 @@ import com.inventario.inventario.model.MovimientoInventario;
 import com.inventario.inventario.model.TipoMovimiento;
 import com.inventario.inventario.repository.BodegaRepository;
 import com.inventario.inventario.repository.MovimientoInventarioRepository;
+
+import jakarta.transaction.Transactional;
+
 import org.springframework.data.domain.Page;
 
 import org.springframework.data.domain.Pageable;
@@ -105,5 +108,19 @@ public class MovimientoService {
         response.setReference(movimiento.getReference());
         // Aquí se podrían agregar más campos al DTO si es necesario
         return response;
+    }
+
+    @Transactional
+    public void transferirStock(Long productId, int quantity, Long bodegaOrigenId, Long bodegaDestinoId, String reference) {
+        // Lógica para transferir stock entre bodegas
+        registrarSalida(productId, quantity, bodegaOrigenId, reference);
+        registrarEntrada(productId, quantity, bodegaDestinoId, reference);
+    }
+
+    public long calcularStockActual(Long productId, Long bodegaId) {
+        // Lógica para calcular el stock actual de un producto en una bodega específica
+        Long totalEntradas = movimientoRepository.sumEntradasByProductIdAndBodegaId(productId, bodegaId);
+        Long totalSalidas = movimientoRepository.sumSalidasByProductIdAndBodegaId(productId, bodegaId);
+        return totalEntradas - totalSalidas;
     }
 }
