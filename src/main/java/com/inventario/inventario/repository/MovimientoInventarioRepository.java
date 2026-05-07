@@ -1,6 +1,7 @@
 package com.inventario.inventario.repository;
 
 import java.sql.Date;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Repository;
 
 
 import com.inventario.inventario.model.MovimientoInventario;
+import com.inventario.inventario.model.enums.TipoMovimiento;
 
 @Repository
 public interface MovimientoInventarioRepository extends JpaRepository<MovimientoInventario, Long> {
@@ -19,13 +21,13 @@ public interface MovimientoInventarioRepository extends JpaRepository<Movimiento
     List<MovimientoInventario> findByBodegaId(Long bodegaId);
     List<MovimientoInventario> findByProductId(Long productId);
 
-    @Query("SELECT COALESCE(sum(m.quantity), 0) FROM MovimientoInventario m WHERE m.productId = :productId AND m.bodega.id = :bodegaId AND m.type = 'SALIDA'")
-    Long sumSalidasByProductIdAndBodegaId(@Param("productId") Long productId, @Param("bodegaId") Long bodegaId);
+    @Query("SELECT COALESCE(sum(m.quantity), 0) FROM MovimientoInventario m WHERE m.productId = :productId AND m.bodega.id = :bodegaId AND m.type = :type")
+    Long sumSalidasByProductIdAndBodegaId(@Param("productId") Long productId, @Param("bodegaId") Long bodegaId, @Param("type") TipoMovimiento type);
 
-    @Query("SELECT COALESCE(sum(m.quantity), 0) FROM MovimientoInventario m WHERE m.productId = :productId AND m.bodega.id = :bodegaId AND m.type = 'ENTRADA'")
-    Long sumEntradasByProductIdAndBodegaId(@Param("productId") Long productId, @Param("bodegaId") Long bodegaId);
+    @Query("SELECT COALESCE(sum(m.quantity), 0) FROM MovimientoInventario m WHERE m.productId = :productId AND m.bodega.id = :bodegaId AND m.type = :type")
+    Long sumEntradasByProductIdAndBodegaId(@Param("productId") Long productId, @Param("bodegaId") Long bodegaId, @Param("type") TipoMovimiento type);
 
-    List<MovimientoInventario> findByProductIdAndBodegaIdAndFechaMovimientoBetween(Long productId, Long bodegaId, Date startDate, Date endDate);
+    List<MovimientoInventario> findByProductIdAndBodegaIdAndFechaMovimientoBetween(Long productId, Long bodegaId, LocalDateTime startDate, LocalDateTime endDate);
 
     Page<MovimientoInventario> findByBodegaId(Long bodegaId, Pageable pageable);
 }

@@ -1,4 +1,4 @@
-package com.inventario.inventario.model;
+package com.inventario.inventario.model.enums;
 
 public enum TipoMovimiento {
     ENTRADA,

@@ -1,6 +1,8 @@
 package com.inventario.inventario.model;
 
+import com.inventario.inventario.model.enums.TipoMovimiento;
 import java.sql.Date;
+import java.time.LocalDateTime;
 
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -31,7 +33,7 @@ public class MovimientoInventario {
     @Column(nullable = false)   
     private Long productId; // ID del producto (referencia al catálogo)
     @Column(nullable = false)
-    private int quantity; // Cantidad del movimiento (positiva para entradas, negativa para salidas)
+    private Long quantity; // Cantidad del movimiento (positiva para entradas, negativa para salidas)
     @JoinColumn(name = "bodega_id", nullable = false)
     @ManyToOne
     private Bodega bodega; // ID de la bodega donde se realiza el movimiento
@@ -40,7 +42,7 @@ public class MovimientoInventario {
     private TipoMovimiento type; // Tipo de movimiento: "ENTRADA" o "SALIDA"
     @Column(nullable = false)
     @CreationTimestamp
-    private Date fechaMovimiento; // Fecha y hora del movimiento
+    private LocalDateTime fechaMovimiento; // Fecha y hora del movimiento
     @Column(nullable = true)
     private String reference; // Referencia adicional (por ejemplo, número de orden o factura)  
 

@@ -30,6 +30,7 @@ public class Proveedor {
     private Map<String, String> telephone;
     @Email
     private String email;
+    private boolean active=true;
 
 
 }

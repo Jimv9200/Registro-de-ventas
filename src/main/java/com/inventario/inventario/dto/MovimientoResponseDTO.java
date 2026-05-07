@@ -2,7 +2,7 @@ package com.inventario.inventario.dto;
 
 
 
-import com.inventario.inventario.model.TipoMovimiento;
+import com.inventario.inventario.model.enums.TipoMovimiento;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -13,8 +13,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class MovimientoResponseDTO {
     private String fecha; // Ej: "2026-05-01 14:30"
-    private String tipoMovimiento; // "ENTRADA" o "SALIDA"
-    private int quantity; // Cantidad movida
+    
+    private Long quantity; // Cantidad movida
     private String referencia;
     
     // ¡Lo que tú sugeriste, indispensable para saber qué se movió!

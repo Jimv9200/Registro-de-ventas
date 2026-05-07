@@ -7,8 +7,11 @@ import org.springframework.stereotype.Service;
 
 import com.inventario.inventario.dto.BodegaRequestDTO;
 import com.inventario.inventario.dto.BodegaResponseDTO;
+import com.inventario.inventario.exception.BodegaNotFoundException;
 import com.inventario.inventario.model.Bodega;
 import com.inventario.inventario.repository.BodegaRepository;
+import org.springframework.transaction.annotation.Transactional;
+
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,43 +19,64 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class BodegaService {
 
-    private final BodegaRepository bodegaRepository; // Asegúrate de tener un repositorio para manejar la persistencia
+    private final BodegaRepository bodegaRepository; 
 
+    @Transactional
     public BodegaResponseDTO crearBodega(BodegaRequestDTO bodega) {
-        // Lógica para crear una nueva bodega
+        Bodega nuevaBodega = construirBodega(bodega);
+        Bodega savedBodega= bodegaRepository.save(nuevaBodega);
+        return mapearAResponse(savedBodega); 
+    }
+
+    @Transactional(readOnly = true)
+    public BodegaResponseDTO obtenerBodegaPorId(Long id) {
+        Bodega bodega = bodegaRepository.findById(id)
+                .orElseThrow(() -> new BodegaNotFoundException(id));
+        return mapearAResponse(bodega);
+    }
+
+    private Bodega construirBodega(BodegaRequestDTO bodega) {
         Bodega nuevaBodega = new Bodega();
         nuevaBodega.setName(bodega.getName());
         nuevaBodega.setAddress(bodega.getAddress());
         nuevaBodega.setTel(bodega.getTel());
-        // nuevaBodega.setIsActivo(bodega.isIsActivo()); // Si deseas establecer el estado activo, puedes hacerlo aquí
-        // Aquí deberías guardar la bodega en la base de datos usando un repositorio
-        Bodega savedBodega= bodegaRepository.save(nuevaBodega);
-        return mapearAResponse(savedBodega); // Retorna la bodega creada si se guardó correctamente, null en caso contrario
+        return nuevaBodega;
     }
 
-public void eliminarBodega(Long id) {
-        // 1. Buscamos la bodega. Si no existe, lanzamos una excepción de inmediato.
-        // Tu @RestControllerAdvice (El Depto. de Quejas) atrapará esto y devolverá el JSON de error.
+    @Transactional
+    public void eliminarBodega(Long id) {
+       
         Bodega bodega = bodegaRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("No se encontró la bodega con el ID proporcionado"));
+                .orElseThrow(() -> new BodegaNotFoundException(id));
 
-        // 2. Aplicamos el Borrado Lógico en lugar de usar bodegaRepository.deleteById()
+        
         bodega.setActivo(false);
 
-        // 3. Guardamos los cambios
-        bodegaRepository.save(bodega);
+        
+        
     }
 
-   
+    @Transactional
+    public BodegaResponseDTO actualizarBodega(Long id, BodegaRequestDTO bodega) {
+        // Lógica para actualizar una bodega existente
+        Bodega bodegaExistente = bodegaRepository.findById(id)
+                .orElseThrow(() -> new BodegaNotFoundException(id));
 
+        bodegaExistente.setName(bodega.getName());
+        bodegaExistente.setAddress(bodega.getAddress());
+        bodegaExistente.setTel(bodega.getTel());
+        
+
+        
+        return mapearAResponse(bodegaExistente); 
+    }
+
+    @Transactional(readOnly = true)
     public List<BodegaResponseDTO> listarBodegas() {
-        // Lógica para listar todas las bodegas
-        // Aquí deberías obtener la lista de bodegas desde la base de datos usando un repositorio
-        // return bodegaRepository.findAll();
-        return bodegaRepository.findAll().stream().map(this::mapearAResponse).collect(java.util.stream.Collectors.toList()); // Retorna la lista real de bodegas
+        return bodegaRepository.findAll().stream().map(this::mapearAResponse).toList(); 
     }
 
-    // Método auxiliar para no repetir código
+    
     private BodegaResponseDTO mapearAResponse(Bodega bodega) {
         return new BodegaResponseDTO(
                 bodega.getId(),
