@@ -19,7 +19,7 @@ public class MovimientoRequestDTO {
     @NotNull(message = "El ID del producto es obligatorio") @Positive(message = "El ID del producto debe ser un número positivo")
     private Long productId; // ID del producto
 
-    @NotNull(message = "El tipo de movimiento es obligatorio")
+
     private TipoMovimiento type; // Tipo de movimiento: "ENTRADA" o "SALIDA"
 
     @NotNull(message = "La cantidad es obligatoria") @Min(value = 1, message = "La cantidad debe ser al menos 1")

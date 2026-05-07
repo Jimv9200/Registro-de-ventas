@@ -27,11 +27,10 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class BodegaController {
 
-    private  BodegaService bodegaService;
+    private final BodegaService bodegaService;
 
     @PostMapping
     public ResponseEntity<BodegaResponseDTO> crearBodega(@Valid @RequestBody BodegaRequestDTO bodega) {
-         
         return ResponseEntity.status(HttpStatus.CREATED).body(bodegaService.crearBodega(bodega));
     }
 

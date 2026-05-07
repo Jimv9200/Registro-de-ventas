@@ -92,7 +92,7 @@ class GlobalExceptionHandlerTest {
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         assertNotNull(response.getBody());
         assertEquals("PARAMETRO_INVALIDO", response.getBody().getCodigoError());
-        assertEquals("El valor enviado en la URL no es valido. Por favor, verifica que los IDs sean numeros.", response.getBody().getMensaje());
+        assertEquals("El valor enviado en la URL no es válido. Por favor, verifica que los IDs sean números.", response.getBody().getMensaje());
         assertNotNull(response.getBody().getFecha());
     }
 
@@ -128,7 +128,7 @@ class GlobalExceptionHandlerTest {
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
         assertNotNull(response.getBody());
         assertEquals("ERROR_INTERNO", response.getBody().getCodigoError());
-        assertEquals("Ocurrio un error interno en el servidor. Comunicate con soporte.", response.getBody().getMensaje());
+        assertEquals("Ocurrió un error interno en el servidor. Comunícate con soporte.", response.getBody().getMensaje());
         assertNotNull(response.getBody().getFecha());
     }
 }

@@ -42,6 +42,7 @@ public class BodegaService {
         nuevaBodega.setTel(bodega.getTel());
         nuevaBodega.setActivo(true);
         nuevaBodega.setLocation(bodega.getLocation());
+        nuevaBodega.setActivo(true);
         return nuevaBodega;
     }
 
