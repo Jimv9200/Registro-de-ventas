@@ -1,6 +1,6 @@
 package com.inventario.inventario.dto;
 
-import java.util.Map;
+
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -10,13 +10,13 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class ProveedorResponseDto  {
+public class ProveedorResponseDTO  {
 
     private long id;
     private String name;
     private String contactInfo;
     private String nit;
-    private Map<String, String> telephone;
+    private String telephone;
     private String email;
 
 }

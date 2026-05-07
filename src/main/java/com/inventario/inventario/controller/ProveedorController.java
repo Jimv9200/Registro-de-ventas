@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.inventario.inventario.dto.ProveedorRequestDTO;
-import com.inventario.inventario.dto.ProveedorResponseDto;
+import com.inventario.inventario.dto.ProveedorResponseDTO;
 import com.inventario.inventario.service.ProveedorService;
 
 import jakarta.validation.Valid;
@@ -28,23 +28,23 @@ public class ProveedorController {
     private final ProveedorService proveedorService;
 
     @PostMapping
-    public ResponseEntity<ProveedorResponseDto> crearProveedor(@Valid @RequestBody ProveedorRequestDTO proveedor) {
+    public ResponseEntity<ProveedorResponseDTO> crearProveedor(@Valid @RequestBody ProveedorRequestDTO proveedor) {
         return ResponseEntity.status(HttpStatus.CREATED).body(proveedorService.crearProveedor(proveedor));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProveedorResponseDto> actualizarProveedor(@PathVariable Long id, @Valid @RequestBody ProveedorRequestDTO proveedor) {
+    public ResponseEntity<ProveedorResponseDTO> actualizarProveedor(@PathVariable Long id, @Valid @RequestBody ProveedorRequestDTO proveedor) {
         return ResponseEntity.ok(proveedorService.actualizarProveedor(id, proveedor));
     }
     @GetMapping
-    public ResponseEntity<List<ProveedorResponseDto>> listarProveedores() {
-        List<ProveedorResponseDto> proveedores = proveedorService.listarProveedores();
+    public ResponseEntity<List<ProveedorResponseDTO>> listarProveedores() {
+        List<ProveedorResponseDTO> proveedores = proveedorService.listarProveedores();
         return ResponseEntity.ok(proveedores);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProveedorResponseDto> obtenerProveedorPorId(@PathVariable Long id) {
-        ProveedorResponseDto proveedor = proveedorService.obtenerProveedorPorId(id);
+    public ResponseEntity<ProveedorResponseDTO> obtenerProveedorPorId(@PathVariable Long id) {
+        ProveedorResponseDTO proveedor = proveedorService.obtenerProveedorPorId(id);
         return ResponseEntity.ok(proveedor);    
     }
 

@@ -1,7 +1,7 @@
 package com.inventario.inventario.model;
 
 import com.inventario.inventario.model.enums.TipoMovimiento;
-import java.sql.Date;
+
 import java.time.LocalDateTime;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -15,7 +15,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -25,25 +27,33 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Table(name = "movimientos_inventario")
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class MovimientoInventario {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // Usamos UUID para el ID
+    @GeneratedValue(strategy = GenerationType.IDENTITY) 
+    @EqualsAndHashCode.Include
     private Long id;
+
     @Column(nullable = false)   
-    private Long productId; // ID del producto (referencia al catálogo)
-    @Column(nullable = false)
-    private Long quantity; // Cantidad del movimiento (positiva para entradas, negativa para salidas)
+    private Long productId; 
+
+    @Column(nullable = false) 
+    private Long quantity; 
+
     @JoinColumn(name = "bodega_id", nullable = false)
     @ManyToOne
-    private Bodega bodega; // ID de la bodega donde se realiza el movimiento
+    private Bodega bodega; 
+
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
-    private TipoMovimiento type; // Tipo de movimiento: "ENTRADA" o "SALIDA"
+    private TipoMovimiento type; 
+
     @Column(nullable = false)
     @CreationTimestamp
-    private LocalDateTime fechaMovimiento; // Fecha y hora del movimiento
-    @Column(nullable = true)
-    private String reference; // Referencia adicional (por ejemplo, número de orden o factura)  
+    private LocalDateTime fechaMovimiento; 
 
+    @Column(nullable = false) 
+    private String reference; 
 }

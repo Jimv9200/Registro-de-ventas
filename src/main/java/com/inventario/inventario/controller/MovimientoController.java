@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.inventario.inventario.dto.MovimientoRequestDTO;
 import com.inventario.inventario.dto.MovimientoResponseDTO;
-
+import com.inventario.inventario.dto.TransferenciaRequestDTO;
 import com.inventario.inventario.service.MovimientoService;
 import org.springframework.data.domain.Page;
 
@@ -73,10 +73,9 @@ public class MovimientoController {
             return ResponseEntity.status(HttpStatus.OK).body(movimientos);
         }
     @PostMapping("/transferencia")
-    public ResponseEntity<Void> transferirStock(@Valid @RequestBody MovimientoRequestDTO request, @RequestParam Long bodegaDestinoId) {
-
-        movimientoService.transferirStock(request.getProductId(), request.getQuantity(), request.getBodegaId(), bodegaDestinoId, request.getReference());
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    public ResponseEntity<Void> transferirStock(@Valid @RequestBody TransferenciaRequestDTO request){   
+        movimientoService.transferirStock(request.getProductId(), request.getQuantity(), request.getBodegaOrigenId(), request.getBodegaDestinoId(), request.getReference());
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/stock")

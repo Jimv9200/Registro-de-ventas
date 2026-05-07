@@ -53,6 +53,8 @@ public class MovimientoService {
         
     }
 
+
+
     @Transactional
     public MovimientoResponseDTO registrarSalida(Long productId, Long quantity, Long bodegaId, String reference){
         Long totalStock= calcularStockActual(productId, bodegaId);

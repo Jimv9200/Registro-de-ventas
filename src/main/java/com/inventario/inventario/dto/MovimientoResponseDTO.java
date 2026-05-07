@@ -15,7 +15,7 @@ public class MovimientoResponseDTO {
     private String fecha; // Ej: "2026-05-01 14:30"
     
     private Long quantity; // Cantidad movida
-    private String referencia;
+
     
     // ¡Lo que tú sugeriste, indispensable para saber qué se movió!
     private Long productId; 

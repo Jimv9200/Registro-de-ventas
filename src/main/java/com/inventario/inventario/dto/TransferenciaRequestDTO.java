@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class TransferenciaRequestDTO {
     @NotNull(message = "El ID del producto es obligatorio") @Positive(message = "El ID del producto debe ser un número positivo")
-    private Long idProducto;
+    private Long productId;
     @NotNull(message = "La cantidad es obligatoria") @Min(value = 1, message = "La cantidad mínima es 1")
     private Long quantity;
     @NotNull(message = "El ID de la bodega de origen es obligatorio") @Positive(message = "El ID de la bodega de origen debe ser un número positivo")

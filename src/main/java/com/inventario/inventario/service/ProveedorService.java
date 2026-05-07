@@ -7,7 +7,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.inventario.inventario.dto.ProveedorRequestDTO;
-import com.inventario.inventario.dto.ProveedorResponseDto;
+import com.inventario.inventario.dto.ProveedorResponseDTO;
 import com.inventario.inventario.exception.ProveedorNotFoundException;
 import com.inventario.inventario.model.Proveedor;
 import com.inventario.inventario.repository.ProveedorRepository;
@@ -24,7 +24,7 @@ public class ProveedorService {
     private final ProveedorRepository proveedorRepository; 
 
     @Transactional
-    public ProveedorResponseDto crearProveedor(ProveedorRequestDTO proveedor) {
+    public ProveedorResponseDTO crearProveedor(ProveedorRequestDTO proveedor) {
   
         Proveedor nuevoProveedor = construirProveedor(proveedor);
         Proveedor savedProveedor = proveedorRepository.save(nuevoProveedor); 
@@ -32,7 +32,7 @@ public class ProveedorService {
     }
 
     @Transactional
-    public ProveedorResponseDto actualizarProveedor(Long id, ProveedorRequestDTO proveedor) {
+    public ProveedorResponseDTO actualizarProveedor(Long id, ProveedorRequestDTO proveedor) {
         
         Proveedor proveedorExistente = proveedorRepository.findById(id)
                 .orElseThrow(() -> new ProveedorNotFoundException(id));
@@ -56,8 +56,8 @@ public class ProveedorService {
         return nuevoProveedor;
     }
 
-    private ProveedorResponseDto mapearProveedor(Proveedor proveedor) {
-        ProveedorResponseDto proveedorResponse = new ProveedorResponseDto();
+    private ProveedorResponseDTO mapearProveedor(Proveedor proveedor) {
+        ProveedorResponseDTO proveedorResponse = new ProveedorResponseDTO();
         proveedorResponse.setId(proveedor.getId());
         proveedorResponse.setName(proveedor.getName());
         proveedorResponse.setContactInfo(proveedor.getContactInfo());
@@ -68,13 +68,13 @@ public class ProveedorService {
     }
 
     @Transactional(readOnly = true)
-    public ProveedorResponseDto obtenerProveedorPorId(Long id) {
+    public ProveedorResponseDTO obtenerProveedorPorId(Long id) {
         Proveedor proveedor = proveedorRepository.findById(id)
                 .orElseThrow(() -> new ProveedorNotFoundException(id));
         return mapearProveedor(proveedor);
     }
     @Transactional(readOnly = true)
-    public List<ProveedorResponseDto> listarProveedores() {
+    public List<ProveedorResponseDTO> listarProveedores() {
         
         List<Proveedor> proveedores = proveedorRepository.findAll();
         return proveedores.stream()
@@ -86,7 +86,7 @@ public class ProveedorService {
     public void eliminarProveedor(Long id) {
         Proveedor proveedor = proveedorRepository.findById(id)
                 .orElseThrow(() -> new ProveedorNotFoundException(id));
-        proveedorRepository.delete(proveedor);
+        proveedor.setActivo(false);
     }
 
 }
